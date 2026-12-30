@@ -124,9 +124,11 @@ export function renderUI(state, game, handlers) {
 
   playerHandEl.innerHTML = '';
   const n = human.hand.length;
-  playerHandEl.classList.remove('hand-compact', 'hand-dense');
-  if (n > 6) playerHandEl.classList.add('hand-compact');
-  if (n > 10) playerHandEl.classList.add('hand-dense');
+  const narrowHand = typeof window !== 'undefined' && window.matchMedia('(max-width: 600px)').matches;
+  playerHandEl.classList.remove('hand-compact', 'hand-dense', 'hand-ultra');
+  if (n > (narrowHand ? 4 : 6)) playerHandEl.classList.add('hand-compact');
+  if (n > (narrowHand ? 7 : 10)) playerHandEl.classList.add('hand-dense');
+  if (narrowHand && n > 10) playerHandEl.classList.add('hand-ultra');
 
   for (const index of sortedHandIndices(human.hand)) {
     const card = human.hand[index];

@@ -52,6 +52,7 @@ const elements = {
 
 function refresh() {
   const state = game.getSnapshot();
+  document.body.classList.toggle('game-in-progress', state.phase !== 'idle');
   renderUI(state, game, {
     elements,
     getStatusText: getDefaultStatusText,
@@ -107,6 +108,7 @@ unoBtn.addEventListener('click', () => {
 endDialog.addEventListener('close', () => {
   setupSection.classList.remove('hidden');
   gameSection.classList.add('hidden');
+  document.body.classList.remove('game-in-progress');
 });
 
 game.subscribe(() => refresh());
