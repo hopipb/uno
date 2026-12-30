@@ -124,7 +124,10 @@ export function renderUI(state, game, handlers) {
 
   playerHandEl.innerHTML = '';
   const n = human.hand.length;
-  const narrowHand = typeof window !== 'undefined' && window.matchMedia('(max-width: 600px)').matches;
+  const narrowHand =
+    typeof document !== 'undefined' &&
+    (document.documentElement.classList.contains('compact-ui') ||
+      window.matchMedia('(max-width: 768px)').matches);
   playerHandEl.classList.remove('hand-compact', 'hand-dense', 'hand-ultra');
   if (n > (narrowHand ? 4 : 6)) playerHandEl.classList.add('hand-compact');
   if (n > (narrowHand ? 7 : 10)) playerHandEl.classList.add('hand-dense');

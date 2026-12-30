@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
   <div id="app">
@@ -53,17 +53,22 @@
         <div id="action-banner-card" class="action-banner-card"></div>
       </div>
 
-      <ol id="action-log" class="action-log" aria-label="מהלכים אחרונים"></ol>
+      <div class="game-mid">
+        <details class="action-log-panel" id="action-log-panel">
+          <summary>מהלכים אחרונים</summary>
+          <ol id="action-log" class="action-log" aria-label="מהלכים אחרונים"></ol>
+        </details>
 
-      <div id="opponents" class="opponents"></div>
+        <div id="opponents" class="opponents"></div>
 
-      <div class="table">
-        <div class="pile draw-pile">
-          <button type="button" id="btn-draw" class="card uno-card card-back uno-deck" title="שלוף קלף"></button>
-          <span id="draw-count" class="pile-count"></span>
-        </div>
-        <div class="pile discard-pile">
-          <div id="top-discard" class="card-slot"></div>
+        <div class="table">
+          <div class="pile draw-pile">
+            <button type="button" id="btn-draw" class="card uno-card card-back uno-deck" title="שלוף קלף"></button>
+            <span id="draw-count" class="pile-count"></span>
+          </div>
+          <div class="pile discard-pile">
+            <div id="top-discard" class="card-slot"></div>
+          </div>
         </div>
       </div>
 

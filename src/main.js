@@ -32,6 +32,17 @@ let pendingWildIndex = null;
 drawBtn.innerHTML = buildCardBackMarkup();
 mountRealisticHand(document.getElementById('player-hand-photo'));
 
+function updateCompactUi() {
+  const mq = window.matchMedia('(max-width: 768px), (hover: none) and (pointer: coarse)');
+  document.documentElement.classList.toggle('compact-ui', mq.matches);
+}
+
+updateCompactUi();
+window.matchMedia('(max-width: 768px), (hover: none) and (pointer: coarse)').addEventListener('change', () => {
+  updateCompactUi();
+  refresh();
+});
+
 const elements = {
   statusMessage,
   opponentsEl,
@@ -91,6 +102,12 @@ btnStart.addEventListener('click', () => {
   const n = Number(opponentCount.value) || 2;
   const diff = difficultySelect?.value ?? 'medium';
   game.start(Math.min(3, Math.max(1, n)), diff);
+  const logPanel = document.getElementById('action-log-panel');
+  if (document.documentElement.classList.contains('compact-ui')) {
+    logPanel?.removeAttribute('open');
+  } else {
+    logPanel?.setAttribute('open', '');
+  }
   refresh();
 });
 
