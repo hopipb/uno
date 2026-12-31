@@ -595,15 +595,16 @@ body {
   filter: grayscale(0.55) saturate(0.25) brightness(0.88);
 }
 
+/* לא התור שלך — כל היד באפור אחיד */
 .hand-strip--player.hand-waiting .uno-card {
-  opacity: 0.28;
-  filter: grayscale(0.92) saturate(0.08) brightness(0.72);
+  opacity: 0.3;
+  filter: grayscale(0.95) saturate(0.06) brightness(0.7);
   pointer-events: none;
 }
 
-.hand-strip--player:not(.hand-waiting) .uno-card.dim:not(.playable) {
-  opacity: 0.4;
-  filter: grayscale(0.65) saturate(0.15) brightness(0.82);
+.hand-strip--player.hand-waiting .uno-card.playable {
+  filter: grayscale(0.95) saturate(0.06) brightness(0.7);
+  transform: none;
 }
 
 @keyframes screen-shake {

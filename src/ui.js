@@ -163,11 +163,10 @@ export function renderUI(state, game, handlers) {
   for (const index of sortedHandIndices(human.hand)) {
     const card = human.hand[index];
     const can = playable.includes(index);
-    const dimCard = !isMyTurn || (isMyTurn && !can && !state.humanMustDraw);
     const onInvalid = handlers.onInvalidCardPlay;
     const el = renderCardEl(card, {
       playable: can,
-      dim: dimCard,
+      dim: false,
       onClick: isMyTurn
         ? () => {
             if (can) handlers.onCardClick(index);
