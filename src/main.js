@@ -18,10 +18,6 @@ const drawBtn = document.getElementById('btn-draw');
 const drawCountEl = document.getElementById('draw-count');
 const unoBtn = document.getElementById('btn-uno');
 const colorPill = document.getElementById('current-color');
-const actionBanner = document.getElementById('action-banner');
-const actionBannerText = document.getElementById('action-banner-text');
-const actionBannerCard = document.getElementById('action-banner-card');
-const actionLogEl = document.getElementById('action-log');
 const pyramidLevelEl = document.getElementById('pyramid-level');
 const handHintEl = document.getElementById('hand-hint');
 const wildDialog = document.getElementById('wild-dialog');
@@ -59,10 +55,6 @@ const elements = {
   colorPill,
   gameSection,
   setupSection,
-  actionBanner,
-  actionBannerText,
-  actionBannerCard,
-  actionLogEl,
   pyramidLevelEl,
   handHintEl,
 };
@@ -108,12 +100,6 @@ btnStart.addEventListener('click', () => {
   const n = Number(opponentCount.value) || 2;
   const diff = difficultySelect?.value ?? 'medium';
   game.start(Math.min(3, Math.max(1, n)), diff);
-  const logPanel = document.getElementById('action-log-panel');
-  if (document.documentElement.classList.contains('compact-ui')) {
-    logPanel?.removeAttribute('open');
-  } else {
-    logPanel?.setAttribute('open', '');
-  }
   refresh();
 });
 

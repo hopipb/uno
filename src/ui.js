@@ -70,10 +70,6 @@ export function renderUI(state, game, handlers) {
     colorPill,
     gameSection,
     setupSection,
-    actionBanner,
-    actionBannerText,
-    actionBannerCard,
-    actionLogEl,
     pyramidLevelEl,
     handHintEl,
   } = handlers.elements;
@@ -90,29 +86,6 @@ export function renderUI(state, game, handlers) {
 
   statusMessage.textContent = handlers.getStatusText(state);
 
-  if (state.lastAction?.text) {
-    actionBanner.hidden = false;
-    actionBanner.classList.toggle('thinking', state.turnPhase === 'thinking');
-    actionBanner.classList.toggle('showing', state.turnPhase === 'showing');
-    actionBannerText.textContent = state.lastAction.text;
-    actionBannerCard.innerHTML = '';
-    if (state.lastAction.card) {
-      const mini = renderCardEl(state.lastAction.card, { playable: false });
-      mini.classList.add('banner-mini-card');
-      actionBannerCard.appendChild(mini);
-    }
-  } else {
-    actionBanner.hidden = true;
-  }
-
-  actionLogEl.innerHTML = '';
-  for (const entry of state.actionLog ?? []) {
-    const li = document.createElement('li');
-    li.textContent = entry.text;
-    if (entry.playerIndex === 0) li.classList.add('log-human');
-    if (entry.playerIndex > 0) li.classList.add('log-bot');
-    actionLogEl.appendChild(li);
-  }
   drawCountEl.textContent = `${state.drawCount} קלפים · ${difficultyLabelHe(state.difficulty ?? 'medium')}`;
 
   if (state.activeColor && state.activeColor !== 'wild') {
@@ -216,14 +189,14 @@ export function renderUI(state, game, handlers) {
 
 export function getDefaultStatusText(state) {
   if (state.winner) return `${state.winner} ניצח!`;
-  if (state.turnPhase === 'thinking') {
-    return state.lastAction?.text ?? 'המחשב משחק…';
-  }
-  if (state.turnPhase === 'showing' && state.lastAction?.text) {
-    return state.lastAction.text;
-  }
   const cur = state.players[state.currentIndex];
   const name = cur?.name ?? '';
+  if (state.turnPhase === 'thinking') {
+    return name ? `${name} חושב…` : 'המחשב משחק…';
+  }
+  if (state.turnPhase === 'showing') {
+    return 'רגע…';
+  }
   if (state.busy && state.currentIndex === 0) return 'רגע…';
   if (state.drawStack > 0 && state.currentIndex === 0) {
     return `חובת +${state.drawStack} עליך — שימי +2 להעביר הלאה, או שלפי מהחפיסה לקחת`;
