@@ -1,7 +1,7 @@
-import { UnoGame } from './game.js?v=15';
-import { renderUI, getDefaultStatusText, getCompactStatusText } from './ui.js?v=15';
-import { buildCardBackMarkup } from './card-art.js?v=15';
-import { mountRealisticHand } from './ui-hand.js?v=15';
+import { UnoGame } from './game.js?v=16';
+import { renderUI, getDefaultStatusText, getCompactStatusText } from './ui.js?v=16';
+import { buildCardBackMarkup } from './card-art.js?v=16';
+import { mountRealisticHand } from './ui-hand.js?v=16';
 
 const game = new UnoGame();
 
@@ -24,6 +24,9 @@ const drawPenaltyBanner = document.getElementById('draw-penalty-banner');
 const drawPenaltyTitle = document.getElementById('draw-penalty-title');
 const drawPenaltyHint = document.getElementById('draw-penalty-hint');
 const drawPileEl = document.getElementById('draw-pile');
+const activeColorBadge = document.getElementById('active-color-badge');
+const activeColorSwatch = document.getElementById('active-color-swatch');
+const activeColorName = document.getElementById('active-color-name');
 const wildDialog = document.getElementById('wild-dialog');
 const endDialog = document.getElementById('end-dialog');
 const endMessage = document.getElementById('end-message');
@@ -79,6 +82,9 @@ const elements = {
   drawPenaltyTitle,
   drawPenaltyHint,
   drawPileEl,
+  activeColorBadge,
+  activeColorSwatch,
+  activeColorName,
 };
 
 function refresh() {

@@ -80,6 +80,9 @@ export function renderUI(state, game, handlers) {
     drawPenaltyTitle,
     drawPenaltyHint,
     drawPileEl,
+    activeColorBadge,
+    activeColorSwatch,
+    activeColorName,
   } = handlers.elements;
 
   if (state.phase === 'idle') {
@@ -124,12 +127,30 @@ export function renderUI(state, game, handlers) {
 
   drawCountEl.textContent = `${state.drawCount} קלפים · ${difficultyLabelHe(state.difficulty ?? 'medium')}`;
 
-  if (state.activeColor && state.activeColor !== 'wild') {
+  const playColor =
+    state.activeColor && state.activeColor !== 'wild' ? state.activeColor : null;
+  const topIsWild =
+    state.topCard && (state.topCard.color === 'wild' || state.topCard.value === 'wild' || state.topCard.value === 'wild4');
+
+  if (playColor) {
+    const colorHe = colorNameHe(playColor);
     colorPill.hidden = false;
-    colorPill.className = `color-pill ${state.activeColor}`;
-    colorPill.textContent = `צבע פעיל: ${colorNameHe(state.activeColor)}`;
+    colorPill.className = `color-pill ${playColor}`;
+    colorPill.textContent = `צבע פעיל: ${colorHe}`;
+
+    if (activeColorBadge && activeColorSwatch && activeColorName) {
+      activeColorBadge.hidden = false;
+      activeColorBadge.className = `active-color-badge ${playColor}${topIsWild ? ' active-color-badge--wild-top' : ''}`;
+      activeColorSwatch.className = `active-color-swatch ${playColor}`;
+      activeColorName.textContent = colorHe;
+      activeColorBadge.setAttribute(
+        'aria-label',
+        topIsWild ? `קלף פראי — הצבע שנבחר הוא ${colorHe}` : `צבע לשחק: ${colorHe}`,
+      );
+    }
   } else {
     colorPill.hidden = true;
+    if (activeColorBadge) activeColorBadge.hidden = true;
   }
 
   opponentsEl.innerHTML = '';
@@ -147,6 +168,8 @@ export function renderUI(state, game, handlers) {
     div.appendChild(createOpponentHandZone(count));
     opponentsEl.appendChild(div);
   });
+
+  topDiscardEl.classList.toggle('top-discard--wild', Boolean(topIsWild && playColor));
 
   topDiscardEl.innerHTML = '';
   if (state.topCard) {

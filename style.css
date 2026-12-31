@@ -303,6 +303,105 @@ body {
 .color-pill.green { background: var(--uno-green); }
 .color-pill.blue { background: var(--uno-blue); }
 
+.active-color-badge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem 0.55rem;
+  width: 100%;
+  max-width: 11rem;
+  margin: 0 auto 0.45rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(28, 35, 51, 0.12);
+  font-size: 0.88rem;
+}
+
+.active-color-badge.hidden {
+  display: none !important;
+}
+
+.active-color-badge__label {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.active-color-badge--wild-top .active-color-badge__label::after {
+  content: ' (מהפראי)';
+  color: #7a5d00;
+  font-weight: 700;
+}
+
+.active-color-swatch {
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+  flex-shrink: 0;
+}
+
+.active-color-swatch.red { background: var(--uno-red); }
+.active-color-swatch.yellow { background: var(--uno-yellow); }
+.active-color-swatch.green { background: var(--uno-green); }
+.active-color-swatch.blue { background: var(--uno-blue); }
+
+.active-color-name {
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+}
+
+.active-color-badge.red {
+  border-color: var(--uno-red);
+  background: linear-gradient(180deg, #fff, #fff0f0);
+}
+.active-color-badge.red .active-color-name {
+  color: var(--uno-red);
+}
+
+.active-color-badge.yellow {
+  border-color: #d4a800;
+  background: linear-gradient(180deg, #fff, #fffbe8);
+}
+.active-color-badge.yellow .active-color-name {
+  color: #9a7a00;
+}
+
+.active-color-badge.green {
+  border-color: var(--uno-green);
+  background: linear-gradient(180deg, #fff, #f0fff6);
+}
+.active-color-badge.green .active-color-name {
+  color: #007a40;
+}
+
+.active-color-badge.blue {
+  border-color: var(--uno-blue);
+  background: linear-gradient(180deg, #fff, #f0f7ff);
+}
+.active-color-badge.blue .active-color-name {
+  color: var(--uno-blue);
+}
+
+.active-color-badge--wild-top {
+  animation: color-badge-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes color-badge-pulse {
+  50% {
+    box-shadow: 0 4px 20px rgba(255, 210, 0, 0.45);
+    transform: scale(1.02);
+  }
+}
+
+.card-slot.top-discard--wild {
+  box-shadow: 0 0 0 3px rgba(255, 210, 0, 0.75);
+  border-radius: 12px;
+}
+
 .opponents {
   display: flex;
   flex-wrap: wrap;
@@ -1189,7 +1288,7 @@ dialog::backdrop {
     font-size: 0.85rem;
   }
 
-  body.game-in-progress .status-bar:has(#status-message:empty) {
+  body.game-in-progress .status-bar:has(#status-message:empty):not(:has(#current-color:not([hidden]))) {
     display: none;
     padding: 0;
     border: none;
