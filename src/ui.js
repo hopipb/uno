@@ -45,11 +45,13 @@ export function renderUI(state, game, handlers) {
     actionBannerCard,
     actionLogEl,
     pyramidLevelEl,
+    handHintEl,
   } = handlers.elements;
 
   if (state.phase === 'idle') {
     gameSection.classList.add('hidden');
     setupSection.classList.remove('hidden');
+    document.body.classList.remove('player-hand-rows');
     return;
   }
 
@@ -128,10 +130,25 @@ export function renderUI(state, game, handlers) {
     typeof document !== 'undefined' &&
     (document.documentElement.classList.contains('compact-ui') ||
       window.matchMedia('(max-width: 768px)').matches);
-  playerHandEl.classList.remove('hand-compact', 'hand-dense', 'hand-ultra');
-  if (n > (narrowHand ? 5 : 6)) playerHandEl.classList.add('hand-compact');
-  if (n > (narrowHand ? 9 : 10)) playerHandEl.classList.add('hand-dense');
-  if (narrowHand && n > 12) playerHandEl.classList.add('hand-ultra');
+  playerHandEl.classList.remove('hand-compact', 'hand-dense', 'hand-ultra', 'hand-rows');
+  playerHandEl.style.removeProperty('--hand-per-row');
+
+  const useTwoRows = narrowHand && n >= 5;
+  if (useTwoRows) {
+    playerHandEl.classList.add('hand-rows');
+    playerHandEl.style.setProperty('--hand-per-row', String(Math.ceil(n / 2)));
+    document.body.classList.add('player-hand-rows');
+  } else {
+    document.body.classList.remove('player-hand-rows');
+  }
+
+  if (!useTwoRows) {
+    if (n > (narrowHand ? 5 : 6)) playerHandEl.classList.add('hand-compact');
+    if (n > (narrowHand ? 9 : 10)) playerHandEl.classList.add('hand-dense');
+    if (narrowHand && n > 12) playerHandEl.classList.add('hand-ultra');
+  } else if (n > 10) {
+    playerHandEl.classList.add('hand-compact');
+  }
 
   for (const index of sortedHandIndices(human.hand)) {
     const card = human.hand[index];
@@ -148,6 +165,11 @@ export function renderUI(state, game, handlers) {
   const humanLvl = state.players[0]?.pyramidLevel ?? human.pyramidLevel ?? 8;
   if (pyramidLevelEl) {
     pyramidLevelEl.textContent = `שלב ${humanLvl} (${humanHand.length}/${humanLvl} קלפים)`;
+  }
+  if (handHintEl) {
+    handHintEl.textContent = useTwoRows
+      ? 'הקלפים בשתי שורות מעל היד'
+      : 'גלול לראות את כל הקלפים — הם מונחים מעל היד';
   }
   unoBtn.classList.toggle('hidden', humanHand.length !== 2 || !isMyTurn);
 

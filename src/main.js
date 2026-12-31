@@ -23,6 +23,7 @@ const actionBannerText = document.getElementById('action-banner-text');
 const actionBannerCard = document.getElementById('action-banner-card');
 const actionLogEl = document.getElementById('action-log');
 const pyramidLevelEl = document.getElementById('pyramid-level');
+const handHintEl = document.getElementById('hand-hint');
 const wildDialog = document.getElementById('wild-dialog');
 const endDialog = document.getElementById('end-dialog');
 const endMessage = document.getElementById('end-message');
@@ -59,6 +60,7 @@ const elements = {
   actionBannerCard,
   actionLogEl,
   pyramidLevelEl,
+  handHintEl,
 };
 
 function refresh() {
