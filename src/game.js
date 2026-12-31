@@ -507,7 +507,7 @@ export class UnoGame {
         }
         return;
       }
-      this.notePass(p);
+      this.noteDraw(p, 1);
       this.schedulePassAfterReveal();
       return;
     }

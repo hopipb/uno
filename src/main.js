@@ -1,7 +1,7 @@
-import { UnoGame } from './game.js?v=20';
-import { renderUI, getDefaultStatusText, getCompactStatusText } from './ui.js?v=20';
-import { buildCardBackMarkup } from './card-art.js?v=20';
-import { mountRealisticHand } from './ui-hand.js?v=20';
+import { UnoGame } from './game.js?v=21';
+import { renderUI, getDefaultStatusText, getCompactStatusText } from './ui.js?v=21';
+import { buildCardBackMarkup } from './card-art.js?v=21';
+import { mountRealisticHand } from './ui-hand.js?v=21';
 
 const game = new UnoGame();
 
@@ -27,6 +27,8 @@ const drawPileEl = document.getElementById('draw-pile');
 const activeColorBadge = document.getElementById('active-color-badge');
 const activeColorSwatch = document.getElementById('active-color-swatch');
 const activeColorName = document.getElementById('active-color-name');
+const tableHandEl = document.getElementById('table-hand');
+const tableHandCardEl = document.getElementById('table-hand-card');
 const wildDialog = document.getElementById('wild-dialog');
 const endDialog = document.getElementById('end-dialog');
 const endMessage = document.getElementById('end-message');
@@ -35,6 +37,7 @@ let pendingWildIndex = null;
 
 drawBtn.innerHTML = buildCardBackMarkup();
 mountRealisticHand(document.getElementById('player-hand-photo'));
+mountRealisticHand(document.getElementById('table-hand-photo'));
 
 function isNarrowViewport() {
   return window.matchMedia('(max-width: 768px)').matches;
@@ -85,6 +88,8 @@ const elements = {
   activeColorBadge,
   activeColorSwatch,
   activeColorName,
+  tableHandEl,
+  tableHandCardEl,
 };
 
 function refresh() {
