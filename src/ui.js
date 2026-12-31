@@ -14,7 +14,11 @@ function syncMobilePlayerHandSizes(el, { narrowHand, n, useTwoRows }) {
 
   const run = () => {
     const gap = 6;
-    const width = el.getBoundingClientRect().width || el.parentElement?.clientWidth || 320;
+    const width = el.getBoundingClientRect().width || el.parentElement?.clientWidth || 0;
+    if (width < 24) {
+      setTimeout(run, 80);
+      return;
+    }
     if (useTwoRows) {
       const perRow = Math.ceil(n / 2);
       const w = Math.max(40, Math.min(62, Math.floor((width - (perRow - 1) * gap - 4) / perRow)));
@@ -185,6 +189,19 @@ export function renderUI(state, game, handlers) {
   const canDraw = isMyTurn && (mustDrawStack || mustPlayDrawn || (!state.drawnThisTurn && playable.length === 0));
 
   drawBtn.disabled = state.busy || (!canDraw && !mustDrawStack && !mustPlayDrawn);
+}
+
+/** טלפון: בלי טקסט על כל מהלך — רק הכרחי */
+export function getCompactStatusText(state) {
+  if (state.winner) return `${state.winner} ניצח!`;
+  if (state.turnPhase === 'thinking' || state.turnPhase === 'showing') return '';
+  const cur = state.players[state.currentIndex];
+  const name = cur?.name ?? '';
+  if (state.drawStack > 0 && state.currentIndex === 0) return `חובת +${state.drawStack}`;
+  if (state.currentIndex === 0 && state.humanMustDraw) return 'שחקי את הקלף או שלפי שוב';
+  const human = state.players[0];
+  if (state.currentIndex === 0 && human?.hand?.length === 2 && state.phase === 'playing') return 'UNO!';
+  return state.currentIndex === 0 ? 'התור שלך' : `תור: ${name}`;
 }
 
 export function getDefaultStatusText(state) {

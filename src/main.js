@@ -1,7 +1,7 @@
-import { UnoGame } from './game.js';
-import { renderUI, getDefaultStatusText } from './ui.js';
-import { buildCardBackMarkup } from './card-art.js';
-import { mountRealisticHand } from './ui-hand.js';
+import { UnoGame } from './game.js?v=10';
+import { renderUI, getDefaultStatusText, getCompactStatusText } from './ui.js?v=10';
+import { buildCardBackMarkup } from './card-art.js?v=10';
+import { mountRealisticHand } from './ui-hand.js?v=10';
 
 const game = new UnoGame();
 
@@ -29,19 +29,24 @@ let pendingWildIndex = null;
 drawBtn.innerHTML = buildCardBackMarkup();
 mountRealisticHand(document.getElementById('player-hand-photo'));
 
+function isNarrowViewport() {
+  return window.matchMedia('(max-width: 768px)').matches;
+}
+
 function updateCompactUi() {
-  const mq = window.matchMedia('(max-width: 768px), (hover: none) and (pointer: coarse)');
-  document.documentElement.classList.toggle('compact-ui', mq.matches);
+  document.documentElement.classList.toggle('compact-ui', isNarrowViewport());
 }
 
 updateCompactUi();
-const compactMq = window.matchMedia('(max-width: 768px), (hover: none) and (pointer: coarse)');
-compactMq.addEventListener('change', () => {
+window.matchMedia('(max-width: 768px)').addEventListener('change', () => {
   updateCompactUi();
   refresh();
 });
+let resizeRefreshTimer;
 window.addEventListener('resize', () => {
-  if (document.body.classList.contains('game-in-progress')) refresh();
+  if (!document.body.classList.contains('game-in-progress')) return;
+  clearTimeout(resizeRefreshTimer);
+  resizeRefreshTimer = setTimeout(refresh, 200);
 });
 
 const elements = {
@@ -64,7 +69,10 @@ function refresh() {
   document.body.classList.toggle('game-in-progress', state.phase !== 'idle');
   renderUI(state, game, {
     elements,
-    getStatusText: getDefaultStatusText,
+    getStatusText: (state) =>
+      document.documentElement.classList.contains('compact-ui')
+        ? getCompactStatusText(state)
+        : getDefaultStatusText(state),
     onCardClick: onCardClick,
   });
   if (state.phase === 'ended' && state.winner) {
