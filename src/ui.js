@@ -1,4 +1,4 @@
-import { cardLabel, colorNameHe } from './rules.js';
+import { cardLabel, colorNameHe, isWild } from './rules.js';
 import { buildCardMarkup, buildCardBackMarkup } from './card-art.js';
 import { createOpponentHandZone } from './ui-hand.js';
 import { sortedHandIndices } from './sort-hand.js';
@@ -134,7 +134,12 @@ export function renderUI(state, game, handlers) {
 
   colorPill.hidden = true;
 
-  const showWildColorChoice = Boolean(topIsWild && playColor);
+  const wildColorReveal =
+    state.turnPhase === 'showing' &&
+    state.lastAction?.type === 'play' &&
+    state.lastAction.card &&
+    isWild(state.lastAction.card);
+  const showWildColorChoice = Boolean(topIsWild && playColor && wildColorReveal);
   if (showWildColorChoice && activeColorBadge && activeColorSwatch && activeColorName) {
     const colorHe = colorNameHe(playColor);
     activeColorBadge.hidden = false;
