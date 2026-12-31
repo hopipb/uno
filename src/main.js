@@ -39,9 +39,13 @@ function updateCompactUi() {
 }
 
 updateCompactUi();
-window.matchMedia('(max-width: 768px), (hover: none) and (pointer: coarse)').addEventListener('change', () => {
+const compactMq = window.matchMedia('(max-width: 768px), (hover: none) and (pointer: coarse)');
+compactMq.addEventListener('change', () => {
   updateCompactUi();
   refresh();
+});
+window.addEventListener('resize', () => {
+  if (document.body.classList.contains('game-in-progress')) refresh();
 });
 
 const elements = {

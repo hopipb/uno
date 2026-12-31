@@ -6,6 +6,36 @@ import { difficultyLabelHe } from './bot-ai.js';
 
 /** @typedef {import('./deck.js').Card} Card */
 
+/** @param {HTMLElement} el */
+function syncMobilePlayerHandSizes(el, { narrowHand, n, useTwoRows }) {
+  el.style.removeProperty('--card-w');
+  el.style.removeProperty('--card-h');
+  if (!narrowHand || n === 0) return;
+
+  const run = () => {
+    const gap = 6;
+    const width = el.getBoundingClientRect().width || el.parentElement?.clientWidth || 320;
+    if (useTwoRows) {
+      const perRow = Math.ceil(n / 2);
+      const w = Math.max(40, Math.min(62, Math.floor((width - (perRow - 1) * gap - 4) / perRow)));
+      el.style.setProperty('--card-w', `${w}px`);
+      el.style.setProperty('--card-h', `${Math.round(w * 1.5)}px`);
+    } else if (n <= 4) {
+      el.style.setProperty('--card-w', '58px');
+      el.style.setProperty('--card-h', '87px');
+    } else {
+      const w = Math.max(42, Math.min(60, Math.floor((width - (n - 1) * gap - 4) / n)));
+      el.style.setProperty('--card-w', `${w}px`);
+      el.style.setProperty('--card-h', `${Math.round(w * 1.5)}px`);
+    }
+  };
+
+  requestAnimationFrame(() => {
+    run();
+    requestAnimationFrame(run);
+  });
+}
+
 /** @param {Card} card */
 export function renderCardEl(card, { playable = false, dim = false, onClick = null } = {}) {
   const el = document.createElement('div');
@@ -132,6 +162,8 @@ export function renderUI(state, game, handlers) {
       window.matchMedia('(max-width: 768px)').matches);
   playerHandEl.classList.remove('hand-compact', 'hand-dense', 'hand-ultra', 'hand-rows');
   playerHandEl.style.removeProperty('--hand-per-row');
+  playerHandEl.style.removeProperty('--card-w');
+  playerHandEl.style.removeProperty('--card-h');
 
   const useTwoRows = narrowHand && n >= 5;
   if (useTwoRows) {
@@ -160,6 +192,8 @@ export function renderUI(state, game, handlers) {
     });
     playerHandEl.appendChild(el);
   }
+
+  syncMobilePlayerHandSizes(playerHandEl, { narrowHand, n, useTwoRows });
 
   const humanHand = human.hand;
   const humanLvl = state.players[0]?.pyramidLevel ?? human.pyramidLevel ?? 8;

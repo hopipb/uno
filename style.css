@@ -744,21 +744,14 @@ body {
   gap: 0.35rem;
 }
 
-/* שתי שורות — רואים את כל הקלפים בלי גלילה אופקית */
+/* שתי שורות — רוחב קלף מחושב ב-JS (--card-w / --card-h) */
 .hand-strip--player.hand-rows {
   flex-wrap: wrap;
   justify-content: center;
   align-content: flex-start;
   overflow-x: hidden;
   overflow-y: visible;
-  max-height: none;
   scroll-snap-type: none;
-  --hand-per-row: 4;
-  --card-w: min(
-    60px,
-    calc((100% - (var(--hand-per-row) - 1) * 0.35rem) / var(--hand-per-row))
-  );
-  --card-h: calc(var(--card-w) * 1.5);
   gap: 0.35rem;
 }
 
@@ -1195,77 +1188,57 @@ html.compact-ui body.game-in-progress .hand-stage--opponent {
 }
 
 html.compact-ui body.game-in-progress.player-hand-rows {
-  --player-dock: max(17.5rem, min(50vh, 340px));
-}
-
-html.compact-ui body.game-in-progress .hand-photo-slot {
-  display: block;
-  width: min(100%, 400px);
-}
-
-html.compact-ui body.game-in-progress .hand-stage--player .hand-photo {
-  max-height: 80px;
-  object-position: 50% 100%;
-}
-
-html.compact-ui body.game-in-progress .hand-stage--player {
-  min-height: calc(var(--card-h, 90px) + 4.5rem);
-  width: 100%;
-}
-
-html.compact-ui body.game-in-progress.player-hand-rows .hand-stage--player {
-  min-height: calc(var(--card-h, 72px) * 2 + 5rem);
+  --player-dock: max(16rem, min(46svh, 320px));
 }
 
 html.compact-ui body.game-in-progress .hand-holder--player {
   width: 100%;
-  overflow: visible;
+}
+
+html.compact-ui body.game-in-progress .hand-stage--player {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-height: 0;
+  isolation: isolate;
+}
+
+html.compact-ui body.game-in-progress .hand-photo-slot {
+  position: relative;
+  left: auto;
+  bottom: auto;
+  transform: none;
+  order: 2;
+  display: block;
+  width: min(100%, 360px);
+  z-index: 1;
+  margin-top: 0.2rem;
+}
+
+html.compact-ui body.game-in-progress .hand-stage--player .hand-photo {
+  max-height: 76px;
+  object-position: 50% 100%;
+  mix-blend-mode: normal;
 }
 
 html.compact-ui body.game-in-progress .hand-stage--player .hand-strip--player {
-  margin-bottom: 58px;
-  padding: 0.35rem 0.4rem 0.1rem;
-  gap: 0.4rem;
-  min-height: var(--card-h, 90px);
+  order: 1;
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  margin-bottom: 0;
+  padding: 0.25rem 0.2rem 0;
+  gap: 0.35rem;
+  min-height: 3.5rem;
   overflow-x: auto;
   overflow-y: visible;
-  --card-w: 60px;
-  --card-h: 90px;
+  --card-w: 58px;
+  --card-h: 87px;
 }
 
 html.compact-ui body.game-in-progress .hand-strip--player.hand-rows {
-  margin-bottom: 62px;
   overflow-x: hidden;
-  --card-w: min(
-    58px,
-    calc((100% - (var(--hand-per-row) - 1) * 0.35rem) / var(--hand-per-row))
-  );
-  --card-h: calc(var(--card-w) * 1.5);
-}
-
-html.compact-ui body.game-in-progress .hand-strip--player.hand-rows.hand-compact {
-  --card-w: min(
-    50px,
-    calc((100% - (var(--hand-per-row) - 1) * 0.3rem) / var(--hand-per-row))
-  );
-}
-
-html.compact-ui body.game-in-progress .hand-strip--player.hand-compact {
-  --card-w: 54px;
-  --card-h: 81px;
-  gap: 0.35rem;
-}
-
-html.compact-ui body.game-in-progress .hand-strip--player.hand-dense {
-  --card-w: 48px;
-  --card-h: 72px;
-  gap: 0.3rem;
-}
-
-html.compact-ui body.game-in-progress .hand-strip--player.hand-ultra {
-  --card-w: 42px;
-  --card-h: 63px;
-  gap: 0.25rem;
 }
 
 html.compact-ui body.game-in-progress .player-meta {
@@ -1307,6 +1280,15 @@ html.compact-ui body.game-in-progress .player-area {
   background: var(--panel);
   max-width: calc(1024px - 0.7rem);
   margin: 0 auto;
+  max-height: min(52svh, 400px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+html.compact-ui body.game-in-progress .hand-strip--player .uno-card {
+  width: var(--card-w, 58px);
+  height: var(--card-h, 87px);
 }
 
 html.compact-ui body.game-in-progress .hand-hint {
