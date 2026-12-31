@@ -1,7 +1,7 @@
-import { UnoGame } from './game.js?v=16';
-import { renderUI, getDefaultStatusText, getCompactStatusText } from './ui.js?v=16';
-import { buildCardBackMarkup } from './card-art.js?v=16';
-import { mountRealisticHand } from './ui-hand.js?v=16';
+import { UnoGame } from './game.js?v=17';
+import { renderUI, getDefaultStatusText, getCompactStatusText } from './ui.js?v=17';
+import { buildCardBackMarkup } from './card-art.js?v=17';
+import { mountRealisticHand } from './ui-hand.js?v=17';
 
 const game = new UnoGame();
 

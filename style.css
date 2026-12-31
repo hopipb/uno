@@ -149,6 +149,10 @@ body {
   box-shadow: 0 2px 8px rgba(28, 35, 51, 0.05);
 }
 
+body.game-in-progress .status-bar {
+  display: none !important;
+}
+
 .draw-penalty-banner {
   display: flex;
   flex-direction: column;
@@ -329,10 +333,8 @@ body {
   font-weight: 600;
 }
 
-.active-color-badge--wild-top .active-color-badge__label::after {
-  content: ' (מהפראי)';
-  color: #7a5d00;
-  font-weight: 700;
+.active-color-badge--wild-top .active-color-badge__label {
+  font-size: 0.82rem;
 }
 
 .active-color-swatch {
@@ -1280,19 +1282,6 @@ dialog::backdrop {
 
   body.game-in-progress .game-mid {
     overflow: visible;
-  }
-
-  body.game-in-progress .status-bar {
-    min-height: 0;
-    padding: 0.35rem 0.55rem;
-    font-size: 0.85rem;
-  }
-
-  body.game-in-progress .status-bar:has(#status-message:empty):not(:has(#current-color:not([hidden]))) {
-    display: none;
-    padding: 0;
-    border: none;
-    margin: 0;
   }
 
   body.game-in-progress .hand-holder--opponent {

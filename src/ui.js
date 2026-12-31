@@ -132,25 +132,18 @@ export function renderUI(state, game, handlers) {
   const topIsWild =
     state.topCard && (state.topCard.color === 'wild' || state.topCard.value === 'wild' || state.topCard.value === 'wild4');
 
-  if (playColor) {
-    const colorHe = colorNameHe(playColor);
-    colorPill.hidden = false;
-    colorPill.className = `color-pill ${playColor}`;
-    colorPill.textContent = `צבע פעיל: ${colorHe}`;
+  colorPill.hidden = true;
 
-    if (activeColorBadge && activeColorSwatch && activeColorName) {
-      activeColorBadge.hidden = false;
-      activeColorBadge.className = `active-color-badge ${playColor}${topIsWild ? ' active-color-badge--wild-top' : ''}`;
-      activeColorSwatch.className = `active-color-swatch ${playColor}`;
-      activeColorName.textContent = colorHe;
-      activeColorBadge.setAttribute(
-        'aria-label',
-        topIsWild ? `קלף פראי — הצבע שנבחר הוא ${colorHe}` : `צבע לשחק: ${colorHe}`,
-      );
-    }
-  } else {
-    colorPill.hidden = true;
-    if (activeColorBadge) activeColorBadge.hidden = true;
+  const showWildColorChoice = Boolean(topIsWild && playColor);
+  if (showWildColorChoice && activeColorBadge && activeColorSwatch && activeColorName) {
+    const colorHe = colorNameHe(playColor);
+    activeColorBadge.hidden = false;
+    activeColorBadge.className = `active-color-badge ${playColor} active-color-badge--wild-top`;
+    activeColorSwatch.className = `active-color-swatch ${playColor}`;
+    activeColorName.textContent = colorHe;
+    activeColorBadge.setAttribute('aria-label', `קלף פראי — הצבע שנבחר: ${colorHe}`);
+  } else if (activeColorBadge) {
+    activeColorBadge.hidden = true;
   }
 
   opponentsEl.innerHTML = '';
@@ -169,7 +162,7 @@ export function renderUI(state, game, handlers) {
     opponentsEl.appendChild(div);
   });
 
-  topDiscardEl.classList.toggle('top-discard--wild', Boolean(topIsWild && playColor));
+  topDiscardEl.classList.toggle('top-discard--wild', showWildColorChoice);
 
   topDiscardEl.innerHTML = '';
   if (state.topCard) {
