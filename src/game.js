@@ -170,6 +170,12 @@ export class UnoGame {
   }
 
   getSnapshot() {
+    const top = this.topCard;
+    const wildColorPick =
+      top && isWild(top) && this.activeColor && COLORS.includes(this.activeColor)
+        ? this.activeColor
+        : null;
+
     return {
       players: this.players.map((p) => ({
         ...p,
@@ -194,6 +200,7 @@ export class UnoGame {
       lastAction: this.lastAction,
       actionLog: [...this.actionLog],
       difficulty: this.difficulty,
+      wildColorPick,
     };
   }
 

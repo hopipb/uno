@@ -311,9 +311,9 @@ body.game-in-progress .status-bar {
   position: absolute;
   bottom: calc(100% + 0.3rem);
   left: 50%;
-  translate: -50% 0;
+  transform: translateX(-50%);
   z-index: 6;
-  display: flex;
+  display: none;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
@@ -330,8 +330,8 @@ body.game-in-progress .status-bar {
   pointer-events: none;
 }
 
-.active-color-badge.hidden {
-  display: none !important;
+.active-color-badge.is-visible {
+  display: flex !important;
 }
 
 .active-color-badge__label {
@@ -1007,8 +1007,42 @@ body.game-in-progress .status-bar {
 }
 
 .card-slot {
+  position: relative;
   width: var(--card-w);
   height: var(--card-h);
+}
+
+.wild-chosen-chip {
+  position: absolute;
+  z-index: 12;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  transform: translateX(-50%);
+  padding: 0.35rem 0.7rem;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: clamp(0.75rem, 3.2vw, 0.9rem);
+  border: 2px solid #fff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.wild-chosen-chip.red {
+  background: var(--uno-red);
+  color: #fff;
+}
+.wild-chosen-chip.yellow {
+  background: var(--uno-yellow);
+  color: #1a1a1a;
+}
+.wild-chosen-chip.green {
+  background: var(--uno-green);
+  color: #fff;
+}
+.wild-chosen-chip.blue {
+  background: var(--uno-blue);
+  color: #fff;
 }
 
 dialog {

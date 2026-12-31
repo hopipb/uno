@@ -1,4 +1,4 @@
-import { cardLabel, colorNameHe, isWild } from './rules.js';
+import { cardLabel, colorNameHe } from './rules.js';
 import { buildCardMarkup, buildCardBackMarkup } from './card-art.js';
 import { createOpponentHandZone } from './ui-hand.js';
 import { sortedHandIndices } from './sort-hand.js';
@@ -127,21 +127,22 @@ export function renderUI(state, game, handlers) {
 
   drawCountEl.textContent = `${state.drawCount} קלפים · ${difficultyLabelHe(state.difficulty ?? 'medium')}`;
 
-  const playColor =
-    state.activeColor && state.activeColor !== 'wild' ? state.activeColor : null;
-  const wildOnTop = Boolean(state.topCard && isWild(state.topCard));
-  const showWildColorChoice = Boolean(wildOnTop && playColor);
+  const wildColorPick = state.wildColorPick ?? null;
+  const showWildColorChoice = Boolean(wildColorPick);
 
   colorPill.hidden = true;
-  if (showWildColorChoice && activeColorBadge && activeColorSwatch && activeColorName) {
-    const colorHe = colorNameHe(playColor);
-    activeColorBadge.hidden = false;
-    activeColorBadge.className = `active-color-badge ${playColor} active-color-badge--wild-top`;
-    activeColorSwatch.className = `active-color-swatch ${playColor}`;
-    activeColorName.textContent = colorHe;
-    activeColorBadge.setAttribute('aria-label', `קלף פראי — הצבע שנבחר: ${colorHe}`);
-  } else if (activeColorBadge) {
-    activeColorBadge.hidden = true;
+  if (activeColorBadge && activeColorSwatch && activeColorName) {
+    if (showWildColorChoice) {
+      const colorHe = colorNameHe(wildColorPick);
+      activeColorBadge.hidden = false;
+      activeColorBadge.className = `active-color-badge ${wildColorPick} active-color-badge--wild-top is-visible`;
+      activeColorSwatch.className = `active-color-swatch ${wildColorPick}`;
+      activeColorName.textContent = colorHe;
+      activeColorBadge.setAttribute('aria-label', `צבע שנבחר: ${colorHe}`);
+    } else {
+      activeColorBadge.hidden = true;
+      activeColorBadge.classList.remove('is-visible');
+    }
   }
 
   opponentsEl.innerHTML = '';
@@ -169,6 +170,13 @@ export function renderUI(state, game, handlers) {
       topEl.classList.add('card-landed');
     }
     topDiscardEl.appendChild(topEl);
+    if (wildColorPick) {
+      const chip = document.createElement('div');
+      chip.className = `wild-chosen-chip ${wildColorPick}`;
+      chip.setAttribute('role', 'status');
+      chip.textContent = `צבע: ${colorNameHe(wildColorPick)}`;
+      topDiscardEl.appendChild(chip);
+    }
   }
 
   const human = game.players[0];
