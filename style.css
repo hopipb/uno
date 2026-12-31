@@ -591,8 +591,63 @@ body {
 }
 
 .card.dim {
-  opacity: 0.5;
-  filter: saturate(0.65);
+  opacity: 0.45;
+  filter: grayscale(0.55) saturate(0.25) brightness(0.88);
+}
+
+.hand-strip--player.hand-waiting .uno-card {
+  opacity: 0.28;
+  filter: grayscale(0.92) saturate(0.08) brightness(0.72);
+  pointer-events: none;
+}
+
+.hand-strip--player:not(.hand-waiting) .uno-card.dim:not(.playable) {
+  opacity: 0.4;
+  filter: grayscale(0.65) saturate(0.15) brightness(0.82);
+}
+
+@keyframes screen-shake {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  10% {
+    transform: translate3d(-11px, 3px, 0) rotate(-0.4deg);
+  }
+  20% {
+    transform: translate3d(11px, -3px, 0) rotate(0.4deg);
+  }
+  30% {
+    transform: translate3d(-9px, -2px, 0) rotate(-0.3deg);
+  }
+  40% {
+    transform: translate3d(9px, 2px, 0) rotate(0.3deg);
+  }
+  50% {
+    transform: translate3d(-7px, 1px, 0);
+  }
+  60% {
+    transform: translate3d(7px, -1px, 0);
+  }
+  70% {
+    transform: translate3d(-5px, 0, 0);
+  }
+  80% {
+    transform: translate3d(5px, 0, 0);
+  }
+  90% {
+    transform: translate3d(-2px, 0, 0);
+  }
+}
+
+#app.screen-shake {
+  animation: screen-shake 0.58s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #app.screen-shake {
+    animation: none;
+  }
 }
 
 .player-area {

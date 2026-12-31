@@ -125,11 +125,12 @@ export function renderUI(state, game, handlers) {
     topDiscardEl.appendChild(topEl);
   }
 
-  playerHandEl.classList.toggle('frozen', state.busy && state.currentIndex !== 0);
-
   const human = game.players[0];
   const isMyTurn = state.currentIndex === 0 && state.phase === 'playing' && !state.busy;
   const playable = isMyTurn ? game.playableIndices(human) : [];
+
+  playerHandEl.classList.toggle('frozen', state.busy && state.currentIndex !== 0);
+  playerHandEl.classList.toggle('hand-waiting', state.phase === 'playing' && !isMyTurn);
 
   playerHandEl.innerHTML = '';
   const n = human.hand.length;
@@ -163,10 +164,16 @@ export function renderUI(state, game, handlers) {
     const card = human.hand[index];
     const can = playable.includes(index);
     const dimCard = !isMyTurn || (isMyTurn && !can && !state.humanMustDraw);
+    const onInvalid = handlers.onInvalidCardPlay;
     const el = renderCardEl(card, {
       playable: can,
       dim: dimCard,
-      onClick: can ? () => handlers.onCardClick(index) : null,
+      onClick: isMyTurn
+        ? () => {
+            if (can) handlers.onCardClick(index);
+            else onInvalid?.();
+          }
+        : null,
     });
     playerHandEl.appendChild(el);
   }

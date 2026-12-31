@@ -1,7 +1,7 @@
-import { UnoGame } from './game.js?v=11';
-import { renderUI, getDefaultStatusText, getCompactStatusText } from './ui.js?v=11';
-import { buildCardBackMarkup } from './card-art.js?v=11';
-import { mountRealisticHand } from './ui-hand.js?v=11';
+import { UnoGame } from './game.js?v=12';
+import { renderUI, getDefaultStatusText, getCompactStatusText } from './ui.js?v=12';
+import { buildCardBackMarkup } from './card-art.js?v=12';
+import { mountRealisticHand } from './ui-hand.js?v=12';
 
 const game = new UnoGame();
 
@@ -49,6 +49,15 @@ window.addEventListener('resize', () => {
   resizeRefreshTimer = setTimeout(refresh, 200);
 });
 
+function triggerScreenShake() {
+  const root = document.getElementById('app');
+  if (!root) return;
+  root.classList.remove('screen-shake');
+  void root.offsetWidth;
+  root.classList.add('screen-shake');
+  root.addEventListener('animationend', () => root.classList.remove('screen-shake'), { once: true });
+}
+
 const elements = {
   statusMessage,
   opponentsEl,
@@ -74,6 +83,10 @@ function refresh() {
         ? getCompactStatusText(state)
         : getDefaultStatusText(state),
     onCardClick: onCardClick,
+    onInvalidCardPlay: () => {
+      triggerScreenShake();
+      statusMessage.textContent = 'קלף לא חוקי — צבע או מספר לא מתאימים';
+    },
   });
   if (state.phase === 'ended' && state.winner) {
     endMessage.textContent = `מזל טוב! ${state.winner} סיים את הפירמידה (שלב 1) וניצח!`;
@@ -90,6 +103,7 @@ async function onCardClick(handIndex) {
   }
   if (!result.ok && result.reason) {
     statusMessage.textContent = result.reason;
+    triggerScreenShake();
   }
   refresh();
 }
