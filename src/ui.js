@@ -162,9 +162,10 @@ export function renderUI(state, game, handlers) {
   for (const index of sortedHandIndices(human.hand)) {
     const card = human.hand[index];
     const can = playable.includes(index);
+    const dimCard = !isMyTurn || (isMyTurn && !can && !state.humanMustDraw);
     const el = renderCardEl(card, {
       playable: can,
-      dim: isMyTurn && !can && !state.humanMustDraw,
+      dim: dimCard,
       onClick: can ? () => handlers.onCardClick(index) : null,
     });
     playerHandEl.appendChild(el);
