@@ -3,6 +3,7 @@ import { buildCardMarkup, buildCardBackMarkup } from './card-art.js';
 import { createOpponentHandZone } from './ui-hand.js';
 import { sortedHandIndices } from './sort-hand.js';
 import { difficultyLabelHe } from './bot-ai.js';
+import { maybeAnimateCardFly } from './card-fly.js?v=22';
 
 /** @typedef {import('./deck.js').Card} Card */
 
@@ -38,41 +39,6 @@ function syncMobilePlayerHandSizes(el, { narrowHand, n, useTwoRows }) {
     run();
     requestAnimationFrame(run);
   });
-}
-
-function updateTableHand(state, { tableHandEl, tableHandCardEl }) {
-  if (!tableHandEl) return;
-  const act = state.lastAction;
-  const reveal =
-    state.phase === 'playing' &&
-    state.turnPhase === 'showing' &&
-    act &&
-    (act.type === 'draw' || act.type === 'play');
-
-  if (!reveal) {
-    tableHandEl.hidden = true;
-    tableHandEl.className = 'table-hand';
-    if (tableHandCardEl) tableHandCardEl.innerHTML = '';
-    return;
-  }
-
-  tableHandEl.hidden = false;
-  tableHandEl.className = `table-hand table-hand--${act.type}`;
-
-  if (!tableHandCardEl) return;
-  tableHandCardEl.innerHTML = '';
-
-  if (act.type === 'play' && act.card) {
-    const mini = document.createElement('div');
-    mini.className = `card uno-card table-hand-mini ${act.card.color}`;
-    mini.innerHTML = buildCardMarkup(act.card);
-    tableHandCardEl.appendChild(mini);
-  } else if (act.type === 'draw') {
-    const back = document.createElement('div');
-    back.className = 'card uno-card table-hand-mini';
-    back.innerHTML = buildCardBackMarkup();
-    tableHandCardEl.appendChild(back);
-  }
 }
 
 /** @param {Card} card */
@@ -118,8 +84,7 @@ export function renderUI(state, game, handlers) {
     activeColorBadge,
     activeColorSwatch,
     activeColorName,
-    tableHandEl,
-    tableHandCardEl,
+    cardFlyLayer,
   } = handlers.elements;
 
   if (state.phase === 'idle') {
@@ -161,8 +126,6 @@ export function renderUI(state, game, handlers) {
   if (drawPileEl) {
     drawPileEl.classList.toggle('draw-pile--penalty', humanMustTakeNow);
   }
-
-  updateTableHand(state, { tableHandEl, tableHandCardEl });
 
   drawCountEl.textContent = `${state.drawCount} קלפים · ${difficultyLabelHe(state.difficulty ?? 'medium')}`;
 
@@ -289,6 +252,14 @@ export function renderUI(state, game, handlers) {
   const canDraw = isMyTurn && (mustDrawStack || mustPlayDrawn || (!state.drawnThisTurn && playable.length === 0));
 
   drawBtn.disabled = state.busy || (!canDraw && !mustDrawStack && !mustPlayDrawn);
+
+  maybeAnimateCardFly(state, {
+    cardFlyLayer,
+    drawPileEl,
+    topDiscardEl,
+    opponentsEl,
+    playerHandEl,
+  });
 }
 
 /** טלפון: בלי טקסט על כל מהלך — רק הכרחי */
