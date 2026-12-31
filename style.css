@@ -308,20 +308,26 @@ body.game-in-progress .status-bar {
 .color-pill.blue { background: var(--uno-blue); }
 
 .active-color-badge {
+  position: absolute;
+  bottom: calc(100% + 0.3rem);
+  left: 50%;
+  translate: -50% 0;
+  z-index: 6;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 0.4rem 0.55rem;
-  width: 100%;
-  max-width: 11rem;
-  margin: 0 auto 0.45rem;
+  width: max-content;
+  max-width: min(11rem, 92vw);
+  margin: 0;
   padding: 0.45rem 0.7rem;
   border-radius: 999px;
   border: 2px solid var(--border);
   background: #fff;
   box-shadow: 0 4px 14px rgba(28, 35, 51, 0.12);
   font-size: 0.88rem;
+  pointer-events: none;
 }
 
 .active-color-badge.hidden {
@@ -395,7 +401,6 @@ body.game-in-progress .status-bar {
 @keyframes color-badge-pulse {
   50% {
     box-shadow: 0 4px 20px rgba(255, 210, 0, 0.45);
-    transform: scale(1.02);
   }
 }
 
@@ -474,6 +479,10 @@ body.game-in-progress .status-bar {
   flex-direction: column;
   align-items: center;
   gap: 0.5rem;
+}
+
+.pile.discard-pile {
+  position: relative;
 }
 
 .pile-count {

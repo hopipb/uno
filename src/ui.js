@@ -129,17 +129,10 @@ export function renderUI(state, game, handlers) {
 
   const playColor =
     state.activeColor && state.activeColor !== 'wild' ? state.activeColor : null;
-  const topIsWild =
-    state.topCard && (state.topCard.color === 'wild' || state.topCard.value === 'wild' || state.topCard.value === 'wild4');
+  const wildOnTop = Boolean(state.topCard && isWild(state.topCard));
+  const showWildColorChoice = Boolean(wildOnTop && playColor);
 
   colorPill.hidden = true;
-
-  const wildColorReveal =
-    state.turnPhase === 'showing' &&
-    state.lastAction?.type === 'play' &&
-    state.lastAction.card &&
-    isWild(state.lastAction.card);
-  const showWildColorChoice = Boolean(topIsWild && playColor && wildColorReveal);
   if (showWildColorChoice && activeColorBadge && activeColorSwatch && activeColorName) {
     const colorHe = colorNameHe(playColor);
     activeColorBadge.hidden = false;
