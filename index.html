@@ -6,12 +6,12 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="UNO" />
   <meta name="theme-color" content="#e41f26" />
-  <link rel="manifest" href="manifest.webmanifest?v=14" />
+  <link rel="manifest" href="manifest.webmanifest?v=15" />
   <title>UNO — משחק קלפים</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=14" />
+  <link rel="stylesheet" href="style.css?v=15" />
 </head>
 <body>
   <div id="app">
@@ -48,11 +48,16 @@
         <span id="current-color" class="color-pill" hidden></span>
       </div>
 
+      <div id="draw-penalty-banner" class="draw-penalty-banner hidden" role="alert" aria-live="assertive">
+        <strong id="draw-penalty-title"></strong>
+        <span id="draw-penalty-hint" class="draw-penalty-hint"></span>
+      </div>
+
       <div class="game-mid">
         <div id="opponents" class="opponents"></div>
 
         <div class="table">
-          <div class="pile draw-pile">
+          <div class="pile draw-pile" id="draw-pile">
             <button type="button" id="btn-draw" class="card uno-card card-back uno-deck" title="שלוף קלף"></button>
             <span id="draw-count" class="pile-count"></span>
           </div>
@@ -97,6 +102,6 @@
       </form>
     </dialog>
   </div>
-  <script type="module" src="src/main.js?v=14"></script>
+  <script type="module" src="src/main.js?v=15"></script>
 </body>
 </html>

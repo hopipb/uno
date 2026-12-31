@@ -149,6 +149,49 @@ body {
   box-shadow: 0 2px 8px rgba(28, 35, 51, 0.05);
 }
 
+.draw-penalty-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius);
+  border: 2px solid var(--uno-red);
+  background: linear-gradient(180deg, #fff5f5, #ffe8e8);
+  color: #8a1014;
+  box-shadow: 0 4px 16px rgba(228, 31, 38, 0.2);
+  animation: penalty-pulse 1.4s ease-in-out infinite;
+}
+
+.draw-penalty-banner.hidden {
+  display: none !important;
+}
+
+.draw-penalty-hint {
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #5a2024;
+}
+
+@keyframes penalty-pulse {
+  50% {
+    box-shadow: 0 4px 22px rgba(228, 31, 38, 0.35);
+  }
+}
+
+.draw-pile--penalty .card-back.uno-deck {
+  outline: 3px solid var(--uno-yellow);
+  outline-offset: 3px;
+  animation: deck-call 1s ease-in-out infinite;
+  filter: drop-shadow(0 0 12px rgba(255, 210, 0, 0.65));
+}
+
+@keyframes deck-call {
+  50% {
+    transform: translateY(-6px) scale(1.04);
+  }
+}
+
 .action-banner {
   display: flex;
   align-items: center;

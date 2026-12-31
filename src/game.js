@@ -14,8 +14,8 @@ import {
 
 /** @typedef {{ id: number, name: string, hand: Card[], isHuman: boolean, saidUno: boolean, pyramidLevel: number }} Player */
 
-const BOT_THINK_MS = 1100;
-const REVEAL_MS = 1300;
+const BOT_THINK_MS = 650;
+const REVEAL_MS = 750;
 const PYRAMID_START = 8;
 
 export class UnoGame {
@@ -183,6 +183,7 @@ export class UnoGame {
       currentIndex: this.currentIndex,
       direction: this.direction,
       drawStack: this.drawStack,
+      drawStackTargetIndex: this.drawStackTargetIndex,
       phase: this.phase,
       winner: this.winner,
       humanMustDraw: this.humanMustDraw,

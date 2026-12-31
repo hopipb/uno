@@ -76,6 +76,10 @@ export function renderUI(state, game, handlers) {
     setupSection,
     pyramidLevelEl,
     handHintEl,
+    drawPenaltyBanner,
+    drawPenaltyTitle,
+    drawPenaltyHint,
+    drawPileEl,
   } = handlers.elements;
 
   if (state.phase === 'idle') {
@@ -89,6 +93,34 @@ export function renderUI(state, game, handlers) {
   gameSection.classList.remove('hidden');
 
   statusMessage.textContent = handlers.getStatusText(state);
+
+  const humanOwesDrawStack =
+    state.phase === 'playing' &&
+    state.drawStack > 0 &&
+    state.drawStackTargetIndex === 0;
+  const humanMustTakeNow = humanOwesDrawStack && state.currentIndex === 0 && !state.busy;
+
+  if (drawPenaltyBanner && drawPenaltyTitle && drawPenaltyHint) {
+    if (humanOwesDrawStack) {
+      drawPenaltyBanner.hidden = false;
+      const n = state.drawStack;
+      if (humanMustTakeNow) {
+        drawPenaltyTitle.textContent =
+          n === 2 ? `עליך לקחת 2 קלפים (+2)!` : `עליך לקחת ${n} קלפים (+4 או ערימה)!`;
+        drawPenaltyHint.textContent = 'יש לך +2? גררי אותו על השולחן. אחרת לחצי על החפיסה (הקלף הפוך) לקחת הכל.';
+      } else {
+        drawPenaltyTitle.textContent =
+          n === 2 ? `שמו עלייך +2 — ${n} קלפים` : `שמו עלייך +4/ערימה — ${n} קלפים`;
+        drawPenaltyHint.textContent = 'כשיגיע תורך: +2 להעביר או חפיסה לקחת.';
+      }
+    } else {
+      drawPenaltyBanner.hidden = true;
+    }
+  }
+
+  if (drawPileEl) {
+    drawPileEl.classList.toggle('draw-pile--penalty', humanMustTakeNow);
+  }
 
   drawCountEl.textContent = `${state.drawCount} קלפים · ${difficultyLabelHe(state.difficulty ?? 'medium')}`;
 
@@ -201,10 +233,19 @@ export function renderUI(state, game, handlers) {
 /** טלפון: בלי טקסט על כל מהלך — רק הכרחי */
 export function getCompactStatusText(state) {
   if (state.winner) return `${state.winner} ניצח!`;
+  if (
+    state.phase === 'playing' &&
+    state.drawStack > 0 &&
+    state.drawStackTargetIndex === 0
+  ) {
+    if (state.currentIndex === 0 && !state.busy) {
+      return `קחי ${state.drawStack} קלפים או שימי +2`;
+    }
+    return `+${state.drawStack} עלייך — מחכה לתורך`;
+  }
   if (state.turnPhase === 'thinking' || state.turnPhase === 'showing') return '';
   const cur = state.players[state.currentIndex];
   const name = cur?.name ?? '';
-  if (state.drawStack > 0 && state.currentIndex === 0) return `חובת +${state.drawStack}`;
   if (state.currentIndex === 0 && state.humanMustDraw) return 'שחקי את הקלף או שלפי שוב';
   const human = state.players[0];
   if (state.currentIndex === 0 && human?.hand?.length === 2 && state.phase === 'playing') return 'UNO!';

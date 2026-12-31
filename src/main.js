@@ -1,7 +1,7 @@
-import { UnoGame } from './game.js?v=14';
-import { renderUI, getDefaultStatusText, getCompactStatusText } from './ui.js?v=14';
-import { buildCardBackMarkup } from './card-art.js?v=14';
-import { mountRealisticHand } from './ui-hand.js?v=14';
+import { UnoGame } from './game.js?v=15';
+import { renderUI, getDefaultStatusText, getCompactStatusText } from './ui.js?v=15';
+import { buildCardBackMarkup } from './card-art.js?v=15';
+import { mountRealisticHand } from './ui-hand.js?v=15';
 
 const game = new UnoGame();
 
@@ -20,6 +20,10 @@ const unoBtn = document.getElementById('btn-uno');
 const colorPill = document.getElementById('current-color');
 const pyramidLevelEl = document.getElementById('pyramid-level');
 const handHintEl = document.getElementById('hand-hint');
+const drawPenaltyBanner = document.getElementById('draw-penalty-banner');
+const drawPenaltyTitle = document.getElementById('draw-penalty-title');
+const drawPenaltyHint = document.getElementById('draw-penalty-hint');
+const drawPileEl = document.getElementById('draw-pile');
 const wildDialog = document.getElementById('wild-dialog');
 const endDialog = document.getElementById('end-dialog');
 const endMessage = document.getElementById('end-message');
@@ -71,6 +75,10 @@ const elements = {
   setupSection,
   pyramidLevelEl,
   handHintEl,
+  drawPenaltyBanner,
+  drawPenaltyTitle,
+  drawPenaltyHint,
+  drawPileEl,
 };
 
 function refresh() {
