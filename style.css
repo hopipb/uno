@@ -1128,10 +1128,33 @@ html.compact-ui body.game-in-progress .hand-holder--opponent {
   display: none;
 }
 
+html.compact-ui body.game-in-progress .status-bar {
+  padding: 0.55rem 0.75rem;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+html.compact-ui body.game-in-progress #action-banner-text {
+  font-size: 0.96rem;
+}
+
+html.compact-ui body.game-in-progress .banner-mini-card {
+  width: 52px !important;
+  height: 78px !important;
+}
+
 html.compact-ui body.game-in-progress .opponent {
-  min-width: 78px;
-  max-width: 92px;
-  padding: 0.3rem 0.25rem;
+  min-width: 100px;
+  max-width: 118px;
+  padding: 0.4rem 0.35rem;
+}
+
+html.compact-ui body.game-in-progress .opponent-name {
+  font-size: 0.86rem;
+}
+
+html.compact-ui body.game-in-progress .opponent-stage {
+  font-size: 0.78rem;
 }
 
 html.compact-ui body.game-in-progress .hand-stage--opponent {
@@ -1147,29 +1170,58 @@ html.compact-ui body.game-in-progress .hand-stage--player {
 }
 
 html.compact-ui body.game-in-progress .hand-stage--player .hand-strip--player {
-  margin-bottom: 0.15rem;
-  --card-w: 48px;
-  --card-h: 72px;
+  margin-bottom: 0.2rem;
+  gap: 0.4rem;
+  --card-w: 60px;
+  --card-h: 90px;
 }
 
 html.compact-ui body.game-in-progress .hand-strip--player.hand-compact {
-  --card-w: 42px;
-  --card-h: 63px;
+  --card-w: 54px;
+  --card-h: 81px;
+  gap: 0.35rem;
 }
 
 html.compact-ui body.game-in-progress .hand-strip--player.hand-dense {
-  --card-w: 36px;
-  --card-h: 54px;
+  --card-w: 48px;
+  --card-h: 72px;
+  gap: 0.3rem;
 }
 
 html.compact-ui body.game-in-progress .hand-strip--player.hand-ultra {
-  --card-w: 32px;
-  --card-h: 48px;
+  --card-w: 42px;
+  --card-h: 63px;
+  gap: 0.25rem;
+}
+
+html.compact-ui body.game-in-progress .player-meta {
+  font-size: 0.95rem;
+}
+
+html.compact-ui body.game-in-progress .pyramid-badge {
+  font-size: 0.8rem;
+}
+
+html.compact-ui body.game-in-progress .btn.uno {
+  padding: 0.5rem 0.85rem;
+  font-size: 0.95rem;
+}
+
+html.compact-ui body.game-in-progress .pile-count {
+  font-size: 0.78rem;
+}
+
+html.compact-ui body.game-in-progress .center-value {
+  font-size: 1.5rem;
+}
+
+html.compact-ui body.game-in-progress .pip-num {
+  font-size: 0.65rem;
 }
 
 html.compact-ui body.game-in-progress .player-area {
   flex-shrink: 0;
-  padding: 0.45rem 0.35rem 0.5rem;
+  padding: 0.55rem 0.45rem 0.6rem;
   border-top: 2px solid var(--border);
   box-shadow: 0 -6px 20px rgba(28, 35, 51, 0.1);
   background: var(--panel);
@@ -1185,6 +1237,11 @@ html.compact-ui body.game-in-progress .action-banner {
 
 html.compact-ui body.game-in-progress :root,
 html.compact-ui body.game-in-progress {
-  --card-w: 54px;
-  --card-h: 81px;
+  --card-w: 72px;
+  --card-h: 108px;
+}
+
+html.compact-ui body.game-in-progress .table {
+  gap: 1.75rem;
+  padding: 0.5rem 0;
 }

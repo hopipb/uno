@@ -129,9 +129,9 @@ export function renderUI(state, game, handlers) {
     (document.documentElement.classList.contains('compact-ui') ||
       window.matchMedia('(max-width: 768px)').matches);
   playerHandEl.classList.remove('hand-compact', 'hand-dense', 'hand-ultra');
-  if (n > (narrowHand ? 4 : 6)) playerHandEl.classList.add('hand-compact');
-  if (n > (narrowHand ? 7 : 10)) playerHandEl.classList.add('hand-dense');
-  if (narrowHand && n > 10) playerHandEl.classList.add('hand-ultra');
+  if (n > (narrowHand ? 5 : 6)) playerHandEl.classList.add('hand-compact');
+  if (n > (narrowHand ? 9 : 10)) playerHandEl.classList.add('hand-dense');
+  if (narrowHand && n > 12) playerHandEl.classList.add('hand-ultra');
 
   for (const index of sortedHandIndices(human.hand)) {
     const card = human.hand[index];
