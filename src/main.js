@@ -1,7 +1,18 @@
-import { UnoGame } from './game.js?v=22';
-import { renderUI, getDefaultStatusText, getCompactStatusText } from './ui.js?v=22';
-import { buildCardBackMarkup } from './card-art.js?v=22';
-import { mountRealisticHand } from './ui-hand.js?v=22';
+import { UnoGame } from './game.js?v=24';
+import { renderUI, getDefaultStatusText, getCompactStatusText } from './ui.js?v=24';
+import { buildCardBackMarkup } from './card-art.js?v=24';
+import { mountRealisticHand } from './ui-hand.js?v=24';
+import {
+  loadStoredLang,
+  applyStaticPageI18n,
+  setLang,
+  getLang,
+  onLangChange,
+  t,
+} from './i18n.js?v=24';
+
+loadStoredLang();
+applyStaticPageI18n();
 
 const game = new UnoGame();
 
@@ -9,6 +20,7 @@ const setupSection = document.getElementById('setup');
 const gameSection = document.getElementById('game');
 const opponentCount = document.getElementById('opponent-count');
 const difficultySelect = document.getElementById('difficulty');
+const langFlagButtons = document.querySelectorAll('.lang-flag-btn[data-lang]');
 const btnStart = document.getElementById('btn-start');
 const statusMessage = document.getElementById('status-message');
 const opponentsEl = document.getElementById('opponents');
@@ -36,6 +48,28 @@ let pendingWildIndex = null;
 
 drawBtn.innerHTML = buildCardBackMarkup();
 mountRealisticHand(document.getElementById('player-hand-photo'));
+
+function syncLangFlagButtons() {
+  const current = getLang();
+  langFlagButtons.forEach((btn) => {
+    const on = btn.dataset.lang === current;
+    btn.classList.toggle('is-active', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+
+syncLangFlagButtons();
+langFlagButtons.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    setLang(btn.dataset.lang === 'en' ? 'en' : 'he');
+  });
+});
+
+onLangChange(() => {
+  syncLangFlagButtons();
+  game.localizePlayerNames();
+  refresh();
+});
 
 function isNarrowViewport() {
   return window.matchMedia('(max-width: 768px)').matches;
@@ -101,11 +135,11 @@ function refresh() {
     onCardClick: onCardClick,
     onInvalidCardPlay: () => {
       triggerScreenShake();
-      statusMessage.textContent = 'קלף לא חוקי — צבע או מספר לא מתאימים';
+      statusMessage.textContent = t('err.illegalCardShake');
     },
   });
   if (state.phase === 'ended' && state.winner) {
-    endMessage.textContent = `מזל טוב! ${state.winner} סיים את הפירמידה (שלב 1) וניצח!`;
+    endMessage.textContent = t('end.win', { name: state.winner });
     if (!endDialog.open) endDialog.showModal();
   }
 }

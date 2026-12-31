@@ -1,5 +1,6 @@
 import { buildCardBackMarkup } from './card-art.js';
 import { realisticHandMarkup } from './hand-graphics.js';
+import { t } from './i18n.js?v=24';
 
 /** @param {number} cardCount */
 export function createOpponentHandZone(cardCount) {
@@ -15,7 +16,7 @@ export function createOpponentHandZone(cardCount) {
 
   const cardsWrap = document.createElement('div');
   cardsWrap.className = 'hand-strip hand-strip--opponent';
-  cardsWrap.title = `${cardCount} קלפים ביד`;
+  cardsWrap.title = t('hand.zoneTitle', { n: cardCount });
 
   const n = Math.max(cardCount, 0);
   for (let j = 0; j < n; j++) {
@@ -28,7 +29,7 @@ export function createOpponentHandZone(cardCount) {
   if (n === 0) {
     const empty = document.createElement('span');
     empty.className = 'hand-empty';
-    empty.textContent = 'אין קלפים';
+    empty.textContent = t('hand.empty');
     cardsWrap.appendChild(empty);
   }
 

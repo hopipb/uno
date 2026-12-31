@@ -2,8 +2,8 @@ import { cardLabel, colorNameHe } from './rules.js';
 import { buildCardMarkup, buildCardBackMarkup } from './card-art.js';
 import { createOpponentHandZone } from './ui-hand.js';
 import { sortedHandIndices } from './sort-hand.js';
-import { difficultyLabelHe } from './bot-ai.js';
-import { maybeAnimateCardFly } from './card-fly.js?v=22';
+import { maybeAnimateCardFly } from './card-fly.js?v=24';
+import { difficultyLabel, t } from './i18n.js?v=24';
 
 /** @typedef {import('./deck.js').Card} Card */
 
@@ -111,12 +111,12 @@ export function renderUI(state, game, handlers) {
       const n = state.drawStack;
       if (humanMustTakeNow) {
         drawPenaltyTitle.textContent =
-          n === 2 ? `עליך לקחת 2 קלפים (+2)!` : `עליך לקחת ${n} קלפים (+4 או ערימה)!`;
-        drawPenaltyHint.textContent = 'יש לך +2? גררי אותו על השולחן. אחרת לחצי על החפיסה (הקלף הפוך) לקחת הכל.';
+          n === 2 ? t('penalty.take2') : t('penalty.takeN', { n });
+        drawPenaltyHint.textContent = t('penalty.hintYou');
       } else {
         drawPenaltyTitle.textContent =
-          n === 2 ? `שמו עלייך +2 — ${n} קלפים` : `שמו עלייך +4/ערימה — ${n} קלפים`;
-        drawPenaltyHint.textContent = 'כשיגיע תורך: +2 להעביר או חפיסה לקחת.';
+          n === 2 ? t('penalty.onYou2', { n }) : t('penalty.onYouN', { n });
+        drawPenaltyHint.textContent = t('penalty.hintWait');
       }
     } else {
       drawPenaltyBanner.hidden = true;
@@ -127,7 +127,10 @@ export function renderUI(state, game, handlers) {
     drawPileEl.classList.toggle('draw-pile--penalty', humanMustTakeNow);
   }
 
-  drawCountEl.textContent = `${state.drawCount} קלפים · ${difficultyLabelHe(state.difficulty ?? 'medium')}`;
+  drawCountEl.textContent = t('pile.deckCount', {
+    n: state.drawCount,
+    diff: difficultyLabel(state.difficulty ?? 'medium'),
+  });
 
   const wildColorPick = state.wildColorPick ?? null;
   const showWildColorChoice = Boolean(wildColorPick);
@@ -140,7 +143,7 @@ export function renderUI(state, game, handlers) {
       activeColorBadge.className = `active-color-badge ${wildColorPick} active-color-badge--wild-top is-visible`;
       activeColorSwatch.className = `active-color-swatch ${wildColorPick}`;
       activeColorName.textContent = colorHe;
-      activeColorBadge.setAttribute('aria-label', `צבע שנבחר: ${colorHe}`);
+      activeColorBadge.setAttribute('aria-label', t('activeColor.aria', { color: colorHe }));
     } else {
       activeColorBadge.hidden = true;
       activeColorBadge.classList.remove('is-visible');
@@ -158,7 +161,7 @@ export function renderUI(state, game, handlers) {
     div.className = oppClass;
     const count = typeof p.hand === 'number' ? p.hand : p.hand.length;
     const lvl = p.pyramidLevel ?? 8;
-    div.innerHTML = `<div class="opponent-name">${p.name}</div><div class="opponent-stage">שלב ${lvl} · ${count}/${lvl} קלפים</div>`;
+    div.innerHTML = `<div class="opponent-name">${p.name}</div><div class="opponent-stage">${t('opponent.stage', { lvl, count })}</div>`;
     div.appendChild(createOpponentHandZone(count));
     opponentsEl.appendChild(div);
   });
@@ -176,7 +179,7 @@ export function renderUI(state, game, handlers) {
       const chip = document.createElement('div');
       chip.className = `wild-chosen-chip ${wildColorPick}`;
       chip.setAttribute('role', 'status');
-      chip.textContent = `צבע: ${colorNameHe(wildColorPick)}`;
+      chip.textContent = t('activeColor.chip', { color: colorNameHe(wildColorPick) });
       topDiscardEl.appendChild(chip);
     }
   }
@@ -238,12 +241,13 @@ export function renderUI(state, game, handlers) {
   const humanHand = human.hand;
   const humanLvl = state.players[0]?.pyramidLevel ?? human.pyramidLevel ?? 8;
   if (pyramidLevelEl) {
-    pyramidLevelEl.textContent = `שלב ${humanLvl} (${humanHand.length}/${humanLvl} קלפים)`;
+    pyramidLevelEl.textContent = t('pyramid.badge', {
+      lvl: humanLvl,
+      have: humanHand.length,
+    });
   }
   if (handHintEl) {
-    handHintEl.textContent = useTwoRows
-      ? 'הקלפים בשתי שורות מעל היד'
-      : 'גלול לראות את כל הקלפים — הם מונחים מעל היד';
+    handHintEl.textContent = useTwoRows ? t('hand.hintTwoRows') : t('hand.hint');
   }
   unoBtn.classList.toggle('hidden', humanHand.length !== 2 || !isMyTurn);
 
@@ -264,47 +268,47 @@ export function renderUI(state, game, handlers) {
 
 /** טלפון: בלי טקסט על כל מהלך — רק הכרחי */
 export function getCompactStatusText(state) {
-  if (state.winner) return `${state.winner} ניצח!`;
+  if (state.winner) return t('status.winner', { name: state.winner });
   if (
     state.phase === 'playing' &&
     state.drawStack > 0 &&
     state.drawStackTargetIndex === 0
   ) {
     if (state.currentIndex === 0 && !state.busy) {
-      return `קחי ${state.drawStack} קלפים או שימי +2`;
+      return t('status.drawStackYou', { n: state.drawStack });
     }
-    return `+${state.drawStack} עלייך — מחכה לתורך`;
+    return t('status.drawStackWait', { n: state.drawStack });
   }
   if (state.turnPhase === 'thinking' || state.turnPhase === 'showing') return '';
   const cur = state.players[state.currentIndex];
   const name = cur?.name ?? '';
-  if (state.currentIndex === 0 && state.humanMustDraw) return 'שחקי את הקלף או שלפי שוב';
+  if (state.currentIndex === 0 && state.humanMustDraw) return t('status.playOrDraw');
   const human = state.players[0];
   if (state.currentIndex === 0 && human?.hand?.length === 2 && state.phase === 'playing') return 'UNO!';
-  return state.currentIndex === 0 ? 'התור שלך' : `תור: ${name}`;
+  return state.currentIndex === 0 ? t('status.yourTurn') : t('status.turn', { name });
 }
 
 export function getDefaultStatusText(state) {
-  if (state.winner) return `${state.winner} ניצח!`;
+  if (state.winner) return t('status.winner', { name: state.winner });
   const cur = state.players[state.currentIndex];
   const name = cur?.name ?? '';
   if (state.turnPhase === 'thinking') {
-    return name ? `${name} חושב…` : 'המחשב משחק…';
+    return name ? t('status.thinking', { name }) : t('status.computer');
   }
   if (state.turnPhase === 'showing') {
-    return 'רגע…';
+    return t('status.wait');
   }
-  if (state.busy && state.currentIndex === 0) return 'רגע…';
+  if (state.busy && state.currentIndex === 0) return t('status.wait');
   if (state.drawStack > 0 && state.currentIndex === 0) {
-    return `חובת +${state.drawStack} עליך — שימי +2 להעביר הלאה, או שלפי מהחפיסה לקחת`;
+    return t('status.drawStackLong', { n: state.drawStack });
   }
   if (state.drawStack > 0) {
-    return `${name} חייב לקחת ${state.drawStack} קלפים בגלל +2/+4`;
+    return t('status.mustTake', { name, n: state.drawStack });
   }
-  if (state.currentIndex === 0 && state.humanMustDraw) return 'שלפת קלף — השמט אותו או לחץ שוב על החפיסה לסיים תור';
+  if (state.currentIndex === 0 && state.humanMustDraw) return t('status.drewMustPlay');
   const human = state.players[0];
   if (state.currentIndex === 0 && human?.hand?.length === 2 && state.phase === 'playing') {
-    return 'נשארו 2 קלפים — לחץ UNO! לפני שמים קלף';
+    return t('status.unoReminder');
   }
-  return `תור: ${name}`;
+  return t('status.turn', { name });
 }

@@ -1,5 +1,6 @@
 import { COLORS } from './deck.js';
 import { isWild } from './rules.js';
+import { difficultyLabel } from './i18n.js?v=24';
 
 /** @typedef {'easy'|'medium'|'hard'} Difficulty */
 
@@ -11,7 +12,7 @@ export function normalizeDifficulty(value) {
 
 /** @param {string} d */
 export function difficultyLabelHe(d) {
-  return { easy: 'קל', medium: 'בינוני', hard: 'קשה' }[d] ?? 'בינוני';
+  return difficultyLabel(d);
 }
 
 /**

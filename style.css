@@ -60,6 +60,136 @@ body {
   margin: 0.25rem 0 0;
 }
 
+.lang-flags {
+  margin-bottom: 1.25rem;
+}
+
+.lang-flags__title {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.65rem;
+  font-size: 1rem;
+}
+
+.lang-flags__row {
+  display: flex;
+  gap: 0.85rem;
+}
+
+.lang-flag-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 8.25rem;
+  padding: 1rem 0.75rem;
+  font: inherit;
+  color: var(--text);
+  background: #fff;
+  border: 3px solid var(--border);
+  border-radius: 14px;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s,
+    transform 0.12s;
+  box-shadow: 0 2px 8px rgba(28, 35, 51, 0.06);
+}
+
+.lang-flag-btn:hover {
+  border-color: #b8c0d4;
+  transform: translateY(-1px);
+}
+
+.lang-flag-btn.is-active {
+  border-color: var(--uno-red);
+  box-shadow: 0 4px 16px rgba(228, 31, 38, 0.22);
+}
+
+.lang-flag-btn__name {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.lang-flag-btn__flag {
+  width: 6.25rem;
+  height: 4.15rem;
+  border-radius: 6px;
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.12),
+    0 2px 6px rgba(0, 0, 0, 0.15);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* ישראל — פסים כחולים ומגן דוד מפושט */
+.lang-flag-btn__flag--il {
+  background-color: #fff;
+  background-image:
+    linear-gradient(
+      180deg,
+      #0038b8 0,
+      #0038b8 18%,
+      #fff 18%,
+      #fff 82%,
+      #0038b8 82%,
+      #0038b8 100%
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 88'%3E%3Cpolygon fill='none' stroke='%230038b8' stroke-width='5' points='44,14 68,56 20,56'/%3E%3Cpolygon fill='none' stroke='%230038b8' stroke-width='5' points='44,74 20,32 68,32'/%3E%3C/svg%3E");
+  background-size:
+    100% 100%,
+    42% auto;
+}
+
+/* ארה״ב — פסים ומלבן כוכבים מפושט */
+.lang-flag-btn__flag--us {
+  background-image:
+    linear-gradient(
+      180deg,
+      #b22234 7.7%,
+      #fff 7.7%,
+      #fff 15.4%,
+      #b22234 15.4%,
+      #b22234 23.1%,
+      #fff 23.1%,
+      #fff 30.8%,
+      #b22234 30.8%,
+      #b22234 38.5%,
+      #fff 38.5%,
+      #fff 46.2%,
+      #b22234 46.2%,
+      #b22234 53.8%,
+      #fff 53.8%,
+      #fff 61.5%,
+      #b22234 61.5%,
+      #b22234 69.2%,
+      #fff 69.2%,
+      #fff 76.9%,
+      #b22234 76.9%,
+      #b22234 84.6%,
+      #fff 84.6%,
+      #fff 92.3%,
+      #b22234 92.3%
+    ),
+    linear-gradient(90deg, #3c3b6e 0, #3c3b6e 42%, transparent 42%);
+  background-size: 100% 100%, 100% 100%;
+}
+
+@media (max-width: 380px) {
+  .lang-flag-btn__flag {
+    width: 4.5rem;
+    height: 3rem;
+  }
+
+  .lang-flag-btn {
+    min-height: 6.75rem;
+    padding: 0.85rem 0.5rem;
+  }
+}
+
 .panel {
   background: var(--panel);
   border-radius: var(--radius);
@@ -67,6 +197,10 @@ body {
   max-width: 360px;
   margin: 0 auto;
   box-shadow: 0 8px 28px rgba(28, 35, 51, 0.08);
+}
+
+.panel.setup {
+  max-width: min(420px, 100%);
   border: 1px solid var(--border);
 }
 

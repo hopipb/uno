@@ -1,4 +1,5 @@
 import { cardLabel, colorNameHe, isWild } from './rules.js';
+import { t } from './i18n.js?v=24';
 
 /** @typedef {import('./deck.js').Card} Card */
 
@@ -10,13 +11,8 @@ export function describeCard(card, chosenColor = null) {
 
 /** @param {string} effectKey */
 export function effectNoteHe(effectKey) {
-  const map = {
-    skip: 'התור הבא מדולג',
-    reverse: 'כיוון המשחק התהפך',
-    reverse2p: 'שוב תורך (דלג על היריב)',
-    draw2: 'השחקן הבא לוקח 2 (אפשר לערום +2)',
-    wild4: 'השחקן הבא בתור לוקח 4 — לא מי שהניח',
-    drawStack: 'ערימת שליפה',
-  };
-  return map[effectKey] ?? '';
+  if (!effectKey) return '';
+  const key = `effect.${effectKey}`;
+  const localized = t(key);
+  return localized === key ? '' : localized;
 }

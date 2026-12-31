@@ -1,4 +1,4 @@
-import { buildCardMarkup, buildCardBackMarkup } from './card-art.js?v=22';
+import { buildCardMarkup, buildCardBackMarkup } from './card-art.js?v=24';
 
 /** @type {string} */
 let lastFlySig = '';

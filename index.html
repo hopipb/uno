@@ -6,24 +6,37 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="UNO" />
   <meta name="theme-color" content="#e41f26" />
-  <link rel="manifest" href="manifest.webmanifest?v=22" />
+  <link rel="manifest" href="manifest.webmanifest?v=24" />
   <title>UNO — משחק קלפים</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=22" />
+  <link rel="stylesheet" href="style.css?v=24" />
 </head>
 <body>
   <div id="app">
     <header class="header">
       <h1 class="uno-title">UNO</h1>
-      <p class="subtitle">פירמידה — מתחילים ב־8 קלפים, יורדים עד 1</p>
+      <p class="subtitle" data-i18n="header.subtitle">פירמידה — מתחילים ב־8 קלפים, יורדים עד 1</p>
     </header>
 
     <section id="setup" class="panel setup">
-      <h2>התחלת משחק</h2>
+      <h2 data-i18n="setup.title">התחלת משחק</h2>
+      <div class="lang-flags" role="radiogroup" aria-labelledby="language-label">
+        <span id="language-label" class="lang-flags__title" data-i18n="setup.language">שפה</span>
+        <div class="lang-flags__row">
+          <button type="button" class="lang-flag-btn" data-lang="he" aria-pressed="true">
+            <span class="lang-flag-btn__flag lang-flag-btn__flag--il" aria-hidden="true"></span>
+            <span class="lang-flag-btn__name" data-i18n="lang.he">עברית</span>
+          </button>
+          <button type="button" class="lang-flag-btn" data-lang="en" aria-pressed="false">
+            <span class="lang-flag-btn__flag lang-flag-btn__flag--us" aria-hidden="true"></span>
+            <span class="lang-flag-btn__name" data-i18n="lang.en">English</span>
+          </button>
+        </div>
+      </div>
       <label class="field">
-        <span>יריבי מחשב</span>
+        <span data-i18n="setup.opponents">יריבי מחשב</span>
         <select id="opponent-count">
           <option value="1">1</option>
           <option value="2" selected>2</option>
@@ -31,15 +44,15 @@
         </select>
       </label>
       <label class="field">
-        <span>רמת קושי</span>
+        <span data-i18n="setup.difficulty">רמת קושי</span>
         <select id="difficulty">
           <option value="easy">קל — בחירה אקראית</option>
           <option value="medium" selected>בינוני — מעדיף קלפי פעולה</option>
           <option value="hard">קשה — אסטרטגיה חכמה</option>
         </select>
       </label>
-      <p class="setup-hint">מי שמרוקן את היד לוקח שלב חדש: 7, 6, 5… עד קלף אחד. מי שמסיים את שלב 1 — מנצח.</p>
-      <button type="button" id="btn-start" class="btn primary">משחק חדש</button>
+      <p class="setup-hint" data-i18n="setup.hint">מי שמרוקן את היד לוקח שלב חדש: 7, 6, 5… עד קלף אחד. מי שמסיים את שלב 1 — מנצח.</p>
+      <button type="button" id="btn-start" class="btn primary" data-i18n="setup.start">משחק חדש</button>
     </section>
 
     <div id="card-fly-layer" class="card-fly-layer" aria-hidden="true"></div>
@@ -71,7 +84,7 @@
               role="status"
               aria-live="polite"
             >
-              <span class="active-color-badge__label">צבע שנבחר</span>
+              <span class="active-color-badge__label" data-i18n="activeColor.label">צבע שנבחר</span>
               <span id="active-color-swatch" class="active-color-swatch" aria-hidden="true"></span>
               <strong id="active-color-name" class="active-color-name"></strong>
             </div>
@@ -82,11 +95,11 @@
 
       <div class="player-area">
         <div class="player-meta">
-          <strong>היד שלך</strong>
+          <strong data-i18n="player.yourHand">היד שלך</strong>
           <span id="pyramid-level" class="pyramid-badge">שלב 8</span>
           <button type="button" id="btn-uno" class="btn uno hidden">UNO!</button>
         </div>
-        <p class="hand-hint" id="hand-hint">גלול לראות את כל הקלפים — הם מונחים מעל היד</p>
+        <p class="hand-hint" id="hand-hint" data-i18n="hand.hint">גלול לראות את כל הקלפים — הם מונחים מעל היד</p>
         <div class="hand-holder hand-holder--player">
           <div class="hand-stage hand-stage--player">
             <div id="player-hand-photo" class="hand-photo-slot" aria-hidden="true"></div>
@@ -98,12 +111,12 @@
 
     <dialog id="wild-dialog">
       <form method="dialog" class="wild-form">
-        <p>בחר צבע לקלף הפראי:</p>
+        <p data-i18n="wild.prompt">בחר צבע לקלף הפראי:</p>
         <div class="wild-colors">
-          <button type="submit" value="red" class="btn color red">אדום</button>
-          <button type="submit" value="yellow" class="btn color yellow">צהוב</button>
-          <button type="submit" value="green" class="btn color green">ירוק</button>
-          <button type="submit" value="blue" class="btn color blue">כחול</button>
+          <button type="submit" value="red" class="btn color red" data-i18n="color.red">אדום</button>
+          <button type="submit" value="yellow" class="btn color yellow" data-i18n="color.yellow">צהוב</button>
+          <button type="submit" value="green" class="btn color green" data-i18n="color.green">ירוק</button>
+          <button type="submit" value="blue" class="btn color blue" data-i18n="color.blue">כחול</button>
         </div>
       </form>
     </dialog>
@@ -111,10 +124,10 @@
     <dialog id="end-dialog">
       <form method="dialog" class="end-form">
         <p id="end-message"></p>
-        <button type="submit" value="ok" class="btn primary">סגור</button>
+        <button type="submit" value="ok" class="btn primary" data-i18n="end.close">סגור</button>
       </form>
     </dialog>
   </div>
-  <script type="module" src="src/main.js?v=22"></script>
+  <script type="module" src="src/main.js?v=24"></script>
 </body>
 </html>

@@ -9,6 +9,7 @@ import {
   buildBotContext,
   difficultyLabelHe,
 } from './bot-ai.js';
+import { t, humanPlayerName, botPlayerName } from './i18n.js?v=24';
 
 /** @typedef {import('./deck.js').Card} Card */
 
@@ -72,6 +73,23 @@ export class UnoGame {
     if (this.actionLog.length > 8) this.actionLog.length = 8;
   }
 
+  localizePlayerNames() {
+    if (!this.players.length) return;
+    let winnerId = null;
+    if (this.winner) {
+      const prev = this.players.find((p) => p.name === this.winner);
+      if (prev) winnerId = prev.id;
+    }
+    for (const p of this.players) {
+      if (p.isHuman) p.name = humanPlayerName();
+      else p.name = botPlayerName(p.id);
+    }
+    if (winnerId != null) {
+      const w = this.players.find((p) => p.id === winnerId);
+      if (w) this.winner = w.name;
+    }
+  }
+
   /** @param {Player} player */
   playerIndex(player) {
     return this.players.indexOf(player);
@@ -93,12 +111,12 @@ export class UnoGame {
   start(opponentCount, difficulty = 'medium') {
     this.difficulty = normalizeDifficulty(difficulty);
     this.players = [
-      { id: 0, name: 'אתה', hand: [], isHuman: true, saidUno: false, pyramidLevel: PYRAMID_START },
+      { id: 0, name: humanPlayerName(), hand: [], isHuman: true, saidUno: false, pyramidLevel: PYRAMID_START },
     ];
     for (let i = 0; i < opponentCount; i++) {
       this.players.push({
         id: i + 1,
-        name: `מחשב ${i + 1}`,
+        name: botPlayerName(i + 1),
         hand: [],
         isHuman: false,
         saidUno: false,
@@ -137,8 +155,8 @@ export class UnoGame {
     this.discardPile.push(starter);
     this.activeColor = starter.color;
     this.currentIndex = 0;
-    this.pushLog(`קלף פתיחה: ${describeCard(starter)}`, -1);
-    this.pushLog(`רמת קושי: ${difficultyLabelHe(this.difficulty)}`, -1);
+    this.pushLog(t('log.opening', { card: describeCard(starter) }), -1);
+    this.pushLog(t('log.difficulty', { level: difficultyLabelHe(this.difficulty) }), -1);
     this.emit();
   }
 
@@ -220,13 +238,13 @@ export class UnoGame {
 
   /** @param {number} handIndex */
   humanPlay(handIndex) {
-    if (this.busy) return { ok: false, reason: 'רגע — צפייה במהלך הקודם' };
-    if (this.phase !== 'playing' || !this.currentPlayer.isHuman) return { ok: false, reason: 'לא תורך' };
+    if (this.busy) return { ok: false, reason: t('err.busy') };
+    if (this.phase !== 'playing' || !this.currentPlayer.isHuman) return { ok: false, reason: t('err.notYourTurn') };
     const p = this.currentPlayer;
     if (this.humanUnoRequired(p)) {
-      return { ok: false, reason: 'לפני הקלף האחרון לחצי UNO!' };
+      return { ok: false, reason: t('err.unoFirst') };
     }
-    if (!this.playableIndices(p).includes(handIndex)) return { ok: false, reason: 'קלף לא חוקי' };
+    if (!this.playableIndices(p).includes(handIndex)) return { ok: false, reason: t('err.illegalCard') };
 
     const card = p.hand[handIndex];
     if (isWild(card)) return { ok: false, needWildColor: true, handIndex };
@@ -237,11 +255,11 @@ export class UnoGame {
 
   /** @param {number} handIndex @param {string} chosenColor */
   humanPlayWild(handIndex, chosenColor) {
-    if (this.busy) return { ok: false, reason: 'רגע — צפייה במהלך הקודם' };
+    if (this.busy) return { ok: false, reason: t('err.busy') };
     if (!COLORS.includes(chosenColor)) return { ok: false };
     const p = this.currentPlayer;
     if (this.humanUnoRequired(p)) {
-      return { ok: false, reason: 'לפני הקלף האחרון לחצי UNO!' };
+      return { ok: false, reason: t('err.unoFirst') };
     }
     const card = p.hand[handIndex];
     if (!card || !isWild(card)) return { ok: false };
@@ -250,7 +268,7 @@ export class UnoGame {
   }
 
   humanDraw() {
-    if (this.busy) return { ok: false, reason: 'רגע — צפייה במהלך הקודם' };
+    if (this.busy) return { ok: false, reason: t('err.busy') };
     if (this.phase !== 'playing' || !this.currentPlayer.isHuman) return { ok: false };
     const p = this.currentPlayer;
 
@@ -274,8 +292,8 @@ export class UnoGame {
       return { ok: true };
     }
 
-    if (this.drawnThisTurn) return { ok: false, reason: 'כבר שלפת החלף' };
-    if (this.playableIndices(p).length > 0) return { ok: false, reason: 'יש לך קלף להשמות' };
+    if (this.drawnThisTurn) return { ok: false, reason: t('err.alreadyDrew') };
+    if (this.playableIndices(p).length > 0) return { ok: false, reason: t('err.mustPlayInHand') };
 
     const drawn = this.takeFromDrawPile();
     p.hand.push(drawn);
@@ -295,7 +313,7 @@ export class UnoGame {
     const p = this.players[0];
     if (p.hand.length === 2) {
       p.saidUno = true;
-      this.pushLog('אתה קראת UNO!', 0);
+      this.pushLog(t('log.uno'), 0);
       this.lastAction = { type: 'uno', text: 'UNO!', playerIndex: 0 };
       this.emit();
     }
@@ -313,7 +331,7 @@ export class UnoGame {
     const idx = this.playerIndex(player);
     const { extraSkips, effectKey } = this.resolveCardEffect(card);
 
-    let text = `${player.name} הניח ${describeCard(card, color)}`;
+    let text = t('log.played', { name: player.name, card: describeCard(card, color) });
     const note = effectNoteHe(effectKey);
     if (note) text += ` (${note})`;
     this.lastActorIndex = idx;
@@ -329,7 +347,11 @@ export class UnoGame {
         for (let i = 0; i < dealCount; i++) {
           player.hand.push(this.takeFromDrawPile());
         }
-        const stepText = `${player.name} סיים שלב ${completed} — מקבל ${dealCount} קלפים (פירמידה)`;
+        const stepText = t('log.pyramid', {
+          name: player.name,
+          completed,
+          deal: dealCount,
+        });
         this.lastAction = { type: 'pyramid', text: stepText, playerIndex: idx };
         this.pushLog(stepText, idx);
         this.emit();
@@ -339,7 +361,7 @@ export class UnoGame {
       this.winner = player.name;
       this.phase = 'ended';
       this.busy = false;
-      this.pushLog(`${player.name} סיים שלב 1 — ניצחון בפירמידה!`, idx);
+      this.pushLog(t('log.win', { name: player.name }), idx);
       this.emit();
       return;
     }
@@ -435,10 +457,10 @@ export class UnoGame {
     const idx = this.playerIndex(player);
     const text =
       n === 2
-        ? `${player.name} לוקח 2 קלפים בגלל קלף +2`
+        ? t('log.penalty2', { name: player.name })
         : n === 4
-          ? `${player.name} לוקח 4 קלפים (קלף +4 של השחקן הקודם)`
-          : `${player.name} לוקח ${n} קלפים בגלל +2/+4`;
+          ? t('log.penalty4', { name: player.name })
+          : t('log.penaltyN', { name: player.name, n });
     this.lastActorIndex = idx;
     this.turnPhase = 'showing';
     this.busy = true;
@@ -450,7 +472,7 @@ export class UnoGame {
       this.giveCards(player, n);
       this.drawStack = 0;
       this.drawStackTargetIndex = -1;
-      this.pushLog(`${player.name} קיבל ${n} קלפים ליד`, idx);
+      this.pushLog(t('log.received', { name: player.name, n }), idx);
       this.schedulePassAfterReveal();
     });
   }
@@ -461,7 +483,7 @@ export class UnoGame {
     this.busy = true;
     this.lastAction = {
       type: 'thinking',
-      text: `תור ${p.name}…`,
+      text: t('log.turn', { name: p.name }),
       playerIndex: this.currentIndex,
     };
     this.emit();
@@ -524,7 +546,7 @@ export class UnoGame {
   noteDraw(p, n) {
     const idx = this.playerIndex(p);
     const text =
-      n === 1 ? `${p.name} שלף קלף אחד מהחפיסה` : `${p.name} שלף ${n} קלפים מהחפיסה`;
+      n === 1 ? t('log.drewOne', { name: p.name }) : t('log.drewMany', { name: p.name, n });
     this.lastActorIndex = idx;
     this.lastAction = { type: 'draw', text, playerIndex: idx };
     this.pushLog(text, idx);
@@ -533,7 +555,7 @@ export class UnoGame {
   /** @param {Player} p */
   notePass(p) {
     const idx = this.playerIndex(p);
-    const text = `${p.name} סיים תור בלי להשמית`;
+    const text = t('log.pass', { name: p.name });
     this.lastActorIndex = idx;
     this.lastAction = { type: 'pass', text, playerIndex: idx };
     this.pushLog(text, idx);
