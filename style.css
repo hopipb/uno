@@ -298,7 +298,7 @@ body {
 }
 
 .card-landed {
-  animation: card-land 0.55s ease-out;
+  animation: card-land 0.38s ease-out;
 }
 
 @keyframes card-land {
